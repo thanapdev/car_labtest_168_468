@@ -5,7 +5,6 @@
 //  Created by Thanapong Yamkamol on 10/11/2568 BE.
 //
 
-
 import UIKit
 
 class LaunchViewController: UIViewController {
@@ -27,7 +26,47 @@ class LaunchViewController: UIViewController {
     }
     
     private func startLogoAnimation() {
-        let logos = ["geely-logo", "maserati-logo", "toyota-logo", "honda-logo", "isuzu-logo", "mg-logo", "byd-logo", "mitsubishi-logo", "ford-logo", "gwm-logo", "gac-logo", "bmw-logo"]
+        let logos = [
+            "astonmartin-logo",
+            "audi-logo",
+            "benz-logo",
+            "bmw-logo",
+            "byd-logo",
+            "changan-logo",
+            "deepal-logo",
+            "ferrari-logo",
+            "ford-logo",
+            "gac-logo",
+            "geely-logo",
+            "gwm-logo",
+            "honda-logo",
+            "hyundai-logo",
+            "isuzu-logo",
+            "jeep-logo",
+            "kia-logo",
+            "lamborghini-logo",
+            "land-rover-logo",
+            "lexus-logo",
+            "lotus-logo",
+            "maserati-logo",
+            "mazda-logo",
+            "mg-logo",
+            "mini-logo",
+            "mitsubishi-logo",
+            "neta-logo",
+            "nissan-logo",
+            "omoda-logo",
+            "peugeot-logo",
+            "porsche-logo",
+            "subaru-logo",
+            "suzuki-logo",
+            "tesla-logo",
+            "toyota-logo",
+            "volvo-logo",
+            "vw-logo",
+            "wuling-logo",
+            "xpeng-logo"
+        ]
         
         // ✅ เริ่ม animation แบบ loop ไม่หยุด → เร็วขึ้น
         animateLogos(logos: logos, index: 0)
@@ -41,7 +80,7 @@ class LaunchViewController: UIViewController {
         logoImageView.alpha = 0
         
         // ✅ ลด duration → 0.5 วินาที (เร็วขึ้น)
-        UIView.animate(withDuration: 0.5, animations: {
+        UIView.animate(withDuration: 0.2, animations: {
             self.logoImageView.alpha = 1
         }) { _ in
             // ✅ ไม่รอ 1 วินาที → เริ่มภาพถัดไปทันที

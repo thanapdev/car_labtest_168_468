@@ -17,9 +17,29 @@ class CarListViewController: UIViewController {
         tableView.dataSource = self
         tableView.delegate = self
         
-        // โหลดข้อมูล (ถ้ายังไม่เคยโหลด)
+        if let path = Bundle.main.path(forResource: "car", ofType: "plist") {
+            print("✅ พบไฟล์ที่: \(path)")
+            
+            do {
+                let data = try Data(contentsOf: URL(fileURLWithPath: path))
+                let plist = try PropertyListSerialization.propertyList(from: data, format: nil)
+                print("✅ โครงสร้าง plist: \(plist)")
+            } catch {
+                print("❌ อ่านไฟล์ไม่ได้: \(error)")
+            }
+        } else {
+            print("❌ ไม่พบ car.plist ใน bundle!")
+        }
+        
+        // ✅ ตรวจสอบว่า cars ว่างไหม
         if CarManager.shared.cars.isEmpty {
+            print("⚠️ cars ยังว่าง — กำลังโหลด...")
             CarManager.shared.loadPlist()
+            
+            // ✅ หลังโหลดเสร็จ → Reload Table View
+            DispatchQueue.main.async {
+                self.tableView.reloadData()
+            }
         }
     }
 }
