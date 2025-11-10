@@ -1,0 +1,57 @@
+//
+//  LaunchViewController.swift
+//  car_labtest_168_468
+//
+//  Created by Thanapong Yamkamol on 10/11/2568 BE.
+//
+
+
+import UIKit
+
+class LaunchViewController: UIViewController {
+    
+    @IBOutlet weak var logoImageView: UIImageView!
+    @IBOutlet weak var welcomeButton: UIButton!
+    
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        setupUI()
+        startLogoAnimation()
+    }
+    
+    private func setupUI() {
+        view.backgroundColor = UIColor(red: 1.0, green: 0.5, blue: 0.7, alpha: 1.0) // สีชมพู
+        welcomeButton.layer.cornerRadius = 15
+        // ✅ แสดงปุ่มทันที ไม่ซ่อน
+        welcomeButton.isHidden = false
+    }
+    
+    private func startLogoAnimation() {
+        let logos = ["geely-logo", "maserati-logo", "toyota-logo", "honda-logo", "isuzu-logo", "mg-logo", "byd-logo", "mitsubishi-logo", "ford-logo", "gwm-logo", "gac-logo", "bmw-logo"]
+        
+        // ✅ เริ่ม animation แบบ loop ไม่หยุด → เร็วขึ้น
+        animateLogos(logos: logos, index: 0)
+    }
+    
+    private func animateLogos(logos: [String], index: Int) {
+        guard !logos.isEmpty else { return }
+        
+        let currentLogo = logos[index % logos.count]
+        logoImageView.image = UIImage(named: currentLogo)
+        logoImageView.alpha = 0
+        
+        // ✅ ลด duration → 0.5 วินาที (เร็วขึ้น)
+        UIView.animate(withDuration: 0.5, animations: {
+            self.logoImageView.alpha = 1
+        }) { _ in
+            // ✅ ไม่รอ 1 วินาที → เริ่มภาพถัดไปทันที
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
+                self.animateLogos(logos: logos, index: index + 1)
+            }
+        }
+    }
+    
+    @IBAction func welcomeButtonTapped(_ sender: UIButton) {
+        performSegue(withIdentifier: "showTabBar", sender: nil)
+    }
+}

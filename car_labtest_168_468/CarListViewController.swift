@@ -1,0 +1,55 @@
+//
+//  CarListViewController.swift
+//  car_labtest_168_468
+//
+//  Created by Thanapong Yamkamol on 10/11/2568 BE.
+//
+
+
+import UIKit
+import WebKit
+
+class CarListViewController: UIViewController {
+    @IBOutlet weak var tableView: UITableView!
+    
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        tableView.dataSource = self
+        tableView.delegate = self
+        
+        // โหลดข้อมูล (ถ้ายังไม่เคยโหลด)
+        if CarManager.shared.cars.isEmpty {
+            CarManager.shared.loadPlist()
+        }
+    }
+}
+
+extension CarListViewController: UITableViewDataSource, UITableViewDelegate {
+    func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+        return CarManager.shared.cars.count
+    }
+    
+    func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        let cell = tableView.dequeueReusableCell(withIdentifier: "CarCell", for: indexPath) as! CarTableViewCell
+        let car = CarManager.shared.cars[indexPath.row]
+        cell.brandLabel.text = car.brandName
+        cell.codeLabel.text = car.code
+        cell.logoImageView.image = UIImage(named: car.logoImageName)
+        return cell
+    }
+    
+    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        let car = CarManager.shared.cars[indexPath.row]
+        
+        // เปิดเว็บ
+        if let url = URL(string: car.websiteURL) {
+            let webView = WKWebView(frame: view.bounds)
+            webView.load(URLRequest(url: url))
+            
+            let webVC = UIViewController()
+            webVC.view.addSubview(webView)
+            webVC.title = car.brandName
+            navigationController?.pushViewController(webVC, animated: true)
+        }
+    }
+}
